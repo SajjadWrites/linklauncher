@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sepia">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" id="meta-theme-color" content="#f5efe6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LaunchPad">
+    <title>LaunchPad — Personal App & Bookmark Hub</title>
+    
+    <!-- Static Manifest & Icon for GitHub Pages PWA Hosting -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" id="apple-icon">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Theme Design Tokens */
+        :root, [data-theme="sepia"] {
+            --bg-main: #f5efe6;
+            --bg-header: rgba(245, 239, 230, 0.78);
+            --bg-card: rgba(253, 250, 245, 0.85);
+            --bg-card-hover: #fffdf9;
+            --bg-input: rgba(235, 225, 211, 0.75);
+            --bg-pill: rgba(237, 228, 214, 0.85);
+            --border-color: rgba(180, 158, 130, 0.35);
+            --border-hover: rgba(168, 118, 62, 0.55);
+            --text-primary: #3b2f23;
+            --text-secondary: #6e5b47;
+            --text-muted: #96816a;
+            --accent-from: #9a5b25;
+            --accent-to: #b87333;
+            --accent-soft: rgba(154, 91, 37, 0.12);
+            --accent-text: #854918;
+            --glow-1: rgba(194, 132, 64, 0.16);
+            --glow-2: rgba(161, 98, 45, 0.12);
+            --glow-3: rgba(217, 167, 106, 0.14);
+        }
+
+        [data-theme="espresso"] {
+            --bg-main: #1c1612;
+            --bg-header: rgba(28, 22, 18, 0.80);
+            --bg-card: rgba(41, 33, 27, 0.78);
+            --bg-card-hover: #332820;
+            --bg-input: rgba(52, 41, 33, 0.85);
+            --bg-pill: rgba(48, 38, 31, 0.85);
+            --border-color: rgba(133, 106, 82, 0.28);
+            --border-hover: rgba(212, 155, 96, 0.50);
+            --text-primary: #f2e8dc;
+            --text-secondary: #c2b09c;
+            --text-muted: #8f7b66;
+            --accent-from: #c87d3b;
+            --accent-to: #df9a57;
+            --accent-soft: rgba(212, 145, 83, 0.16);
+            --accent-text: #e6a86c;
+            --glow-1: rgba(196, 125, 62, 0.16);
+            --glow-2: rgba(145, 86, 42, 0.14);
+            --glow-3: rgba(224, 169, 109, 0.08);
+        }
+
+        [data-theme="midnight"] {
+            --bg-main: #020617;
+            --bg-header: rgba(2, 6, 23, 0.75);
+            --bg-card: rgba(15, 23, 42, 0.68);
+            --bg-card-hover: #0f172a;
+            --bg-input: rgba(15, 23, 42, 0.85);
+            --bg-pill: rgba(15, 23, 42, 0.75);
+            --border-color: rgba(51, 65, 85, 0.65);
+            --border-hover: rgba(99, 102, 241, 0.5);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-from: #4f46e5;
+            --accent-to: #7c3aed;
+            --accent-soft: rgba(99, 102, 241, 0.16);
+            --accent-text: #a5b4fc;
+            --glow-1: rgba(99, 102, 241, 0.16);
+            --glow-2: rgba(139, 92, 246, 0.14);
+            --glow-3: rgba(16, 185, 129, 0.07);
+        }
+
+        [data-theme="daylight"] {
+            --bg-main: #f8fafc;
+            --bg-header: rgba(255, 255, 255, 0.78);
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-card-hover: #ffffff;
+            --bg-input: rgba(241, 245, 249, 0.85);
+            --bg-pill: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(226, 232, 240, 0.9);
+            --border-hover: rgba(99, 102, 241, 0.45);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent-from: #4f46e5;
+            --accent-to: #7c3aed;
+            --accent-soft: rgba(79, 70, 229, 0.1);
+            --accent-text: #4f46e5;
+            --glow-1: rgba(99, 102, 241, 0.11);
+            --glow-2: rgba(168, 85, 247, 0.09);
+            --glow-3: rgba(14, 165, 233, 0.08);
+        }
+
+        [data-theme="sage"] {
+            --bg-main: #eef2ec;
+            --bg-header: rgba(238, 242, 236, 0.80);
+            --bg-card: rgba(249, 251, 248, 0.86);
+            --bg-card-hover: #ffffff;
+            --bg-input: rgba(225, 233, 222, 0.8);
+            --bg-pill: rgba(229, 236, 226, 0.85);
+            --border-color: rgba(145, 168, 142, 0.35);
+            --border-hover: rgba(77, 124, 86, 0.55);
+            --text-primary: #223025;
+            --text-secondary: #4d6352;
+            --text-muted: #788f7d;
+            --accent-from: #3f6e4c;
+            --accent-to: #588b65;
+            --accent-soft: rgba(63, 110, 76, 0.12);
+            --accent-text: #345c3f;
+            --glow-1: rgba(88, 139, 101, 0.15);
+            --glow-2: rgba(132, 169, 140, 0.14);
+            --glow-3: rgba(180, 165, 110, 0.10);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .ambient-bg {
+            background-image: 
+                radial-gradient(at 15% 12%, var(--glow-1) 0px, transparent 50%),
+                radial-gradient(at 85% 15%, var(--glow-2) 0px, transparent 50%),
+                radial-gradient(at 50% 88%, var(--glow-3) 0px, transparent 55%);
+        }
+
+        .theme-header {
+            background-color: var(--bg-header);
+            border-color: var(--border-color);
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border-color: var(--border-color);
+        }
+        .theme-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        .theme-input {
+            background-color: var(--bg-input);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        .theme-input::placeholder {
+            color: var(--text-muted);
+        }
+        .theme-input:focus {
+            border-color: var(--accent-from);
+        }
+
+        .theme-pill {
+            background-color: var(--bg-pill);
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+        .theme-pill:hover {
+            background-color: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        .theme-accent-bg {
+            background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+        }
+
+        .theme-accent-soft {
+            background-color: var(--accent-soft);
+            color: var(--accent-text);
+            border-color: var(--border-color);
+        }
+
+        .theme-modal {
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .tile-animate {
+            animation: floatIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="ambient-bg bg-fixed min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Top Navigation & Search Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-2xl theme-header border-b shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[4.25rem] flex items-center justify-between gap-4">
+            <!-- Brand & Greeting -->
+            <div class="flex items-center gap-3.5 shrink-0">
+                <div class="w-10 h-10 rounded-2xl theme-accent-bg flex items-center justify-center text-white shadow-md ring-1 ring-white/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="font-bold text-lg tracking-tight leading-none" style="color: var(--text-primary);">LaunchPad</h1>
+                    <p id="clock-widget" class="text-xs mt-1 font-medium tracking-wide" style="color: var(--text-secondary);"></p>
+                </div>
+            </div>
+
+            <!-- Global Search Bar -->
+            <div class="flex-1 max-w-md relative group">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none" style="color: var(--text-muted);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <input type="text" id="search-input" placeholder="Search apps or press '/'..." 
+                    class="w-full pl-10 pr-10 py-2.5 theme-input border rounded-2xl text-sm outline-none transition-all">
+                <button id="clear-search" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center opacity-70 hover:opacity-100" style="color: var(--text-secondary);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Install PWA Button -->
+                <button id="install-btn" title="Install as Web App" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold theme-accent-soft border hover:opacity-90 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Install App</span>
+                </button>
+
+                <!-- Theme Picker Dropdown -->
+                <div class="relative" id="theme-picker-wrapper">
+                    <button id="theme-menu-btn" title="Change Theme" class="p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5" style="color: var(--text-secondary);">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                        <span id="current-theme-label" class="hidden lg:inline text-xs font-semibold">Sepia</span>
+                    </button>
+
+                    <!-- Theme Options Popover -->
+                    <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl theme-modal border shadow-2xl p-2 z-50 backdrop-blur-2xl">
+                        <div class="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Select Theme</div>
+                        <div id="theme-options-list" class="space-y-1 mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Edit Mode Toggle -->
+                <button id="edit-mode-btn" title="Toggle Edit Mode" class="p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style="color: var(--text-secondary);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                </button>
+
+                <!-- Settings / Backup Menu -->
+                <button id="settings-btn" title="Backup & Settings" class="p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors" style="color: var(--text-secondary);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+
+                <!-- Add Bookmark Button -->
+                <button id="add-bookmark-btn" class="flex items-center gap-1.5 theme-accent-bg hover:opacity-95 active:scale-95 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-md ring-1 ring-white/15 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span class="hidden md:inline">Add App</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t" style="border-color: var(--border-color);">
+            <div id="category-tabs" class="flex items-center gap-2"></div>
+        </div>
+    </header>
+
+    <!-- Edit Mode Banner -->
+    <div id="edit-banner" class="hidden bg-amber-600/15 border-b border-amber-600/25 px-4 py-2 text-xs font-medium text-center" style="color: var(--text-primary);">
+        Edit Mode Active — Tap any bookmark to edit or delete it. 
+        <button id="done-edit-btn" class="underline font-bold ml-2">Done</button>
+    </div>
+
+    <!-- Main App Launchpad Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+        <!-- Pinned / Favorites Section -->
+        <section id="pinned-section" class="mb-10 hidden">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="p-1 rounded-lg theme-accent-soft">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                    </svg>
+                </span>
+                <h2 class="text-xs font-bold uppercase tracking-widest" style="color: var(--text-secondary);">Pinned Quick Access</h2>
+            </div>
+            <div id="pinned-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-4"></div>
+        </section>
+
+        <!-- Main Categorized / Filtered Grid -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="grid-heading" class="text-xs font-bold uppercase tracking-widest" style="color: var(--text-secondary);">All Applications & Bookmarks</h2>
+                <span id="item-count" class="text-xs px-2.5 py-0.5 rounded-full theme-pill border font-medium"></span>
+            </div>
+            
+            <div id="bookmarks-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-4"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-16 text-center">
+                <div class="w-16 h-16 rounded-2xl theme-card border flex items-center justify-center mb-4" style="color: var(--text-muted);">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-base font-semibold">No apps found</h3>
+                <p class="text-sm mt-1 max-w-sm" style="color: var(--text-secondary);">Try adjusting your search or add a new site to your personal launch pad.</p>
+                <button onclick="openBookmarkModal()" class="mt-4 px-4 py-2 theme-accent-bg text-white text-sm font-medium rounded-xl transition-opacity hover:opacity-90">
+                    + Add First App
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add / Edit Bookmark Modal -->
+    <div id="bookmark-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="theme-modal border rounded-3xl w-full max-w-md p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="modal-title" class="text-lg font-bold">Add New App</h3>
+                <button onclick="closeBookmarkModal()" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" style="color: var(--text-muted);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="bookmark-form" class="space-y-4">
+                <input type="hidden" id="bookmark-id">
+                
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Website URL *</label>
+                    <input type="text" id="bookmark-url" required placeholder="https://github.com or notion.so" 
+                        class="w-full px-3.5 py-2.5 theme-input border rounded-xl text-sm outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">App Name *</label>
+                        <input type="text" id="bookmark-name" required placeholder="e.g. GitHub" 
+                            class="w-full px-3.5 py-2.5 theme-input border rounded-xl text-sm outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Category</label>
+                        <input type="text" id="bookmark-category" list="category-suggestions" placeholder="Work, Social, Tools..." 
+                            class="w-full px-3.5 py-2.5 theme-input border rounded-xl text-sm outline-none">
+                        <datalist id="category-suggestions">
+                            <option value="Work">
+                            <option value="Productivity">
+                            <option value="AI & Dev">
+                            <option value="Finance">
+                            <option value="Media">
+                            <option value="Social">
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Badge Color</label>
+                        <div class="flex items-center gap-2">
+                            <input type="color" id="bookmark-color" value="#9a5b25" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0">
+                            <span class="text-xs" style="color: var(--text-muted);">Fallback icon tint</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center pt-5">
+                        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                            <input type="checkbox" id="bookmark-pinned" class="w-4 h-4 rounded accent-amber-700">
+                            <span class="text-sm font-medium">Pin to Quick Access</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--border-color);">
+                    <button type="button" id="delete-bookmark-btn" class="hidden px-3.5 py-2 text-sm font-medium text-rose-600 hover:bg-rose-500/10 rounded-xl transition-colors">
+                        Delete App
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeBookmarkModal()" class="px-4 py-2 text-sm font-medium hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors" style="color: var(--text-secondary);">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-5 py-2 text-sm font-medium theme-accent-bg text-white rounded-xl shadow-md transition-opacity hover:opacity-95">
+                            Save App
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings & PWA Install Guide Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="theme-modal border rounded-3xl w-full max-w-lg p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-bold">WebApp Settings & Backup</h3>
+                <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" style="color: var(--text-muted);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Theme Selector inside Settings -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-secondary);">Appearance & Color Theme</h4>
+                    <div id="settings-theme-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- PWA Installation Instructions -->
+                <div class="p-4 rounded-2xl theme-accent-soft border">
+                    <h4 class="text-sm font-semibold flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        How to Install as a Standalone App
+                    </h4>
+                    <ul class="mt-2 text-xs opacity-90 space-y-1.5 list-disc list-inside">
+                        <li><strong>Desktop (Chrome / Edge):</strong> Click the <em>Install</em> icon in the right side of the address bar or browser menu.</li>
+                        <li><strong>iOS (Safari):</strong> Tap the <em>Share</em> button at the bottom and choose <strong>Add to Home Screen</strong>.</li>
+                        <li><strong>Android (Chrome):</strong> Tap the three-dot menu and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Data Management -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-secondary);">Data & Portability</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="exportData()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border theme-pill text-sm font-medium transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            Export JSON Backup
+                        </button>
+                        <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border theme-pill text-sm font-medium transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            Import JSON Backup
+                            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Reset Defaults -->
+                <div class="pt-4 border-t flex items-center justify-between" style="border-color: var(--border-color);">
+                    <div>
+                        <p class="text-sm font-medium">Reset to Starter Apps</p>
+                        <p class="text-xs" style="color: var(--text-muted);">Restore default bookmarks if needed</p>
+                    </div>
+                    <button onclick="resetToDefaults()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-500/10 hover:bg-rose-500/20 transition-colors">
+                        Reset Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="theme-modal px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium flex items-center gap-2.5">
+            <span id="toast-message">Action completed</span>
+        </div>
+    </div>
+
+    <!-- Main Application Script -->
+    <script>
+        /**
+         * Register Service Worker & Apple Touch Icon for GitHub Pages
+         */
+        (function initPWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#9a5b25"/>
+                        <stop offset="100%" stop-color="#c87d3b"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="url(#g)"/>
+                <rect x="116" y="116" width="115" height="115" rx="28" fill="#fdfaf5"/>
+                <rect x="281" y="116" width="115" height="115" rx="28" fill="#fdfaf5" fill-opacity="0.85"/>
+                <rect x="116" y="281" width="115" height="115" rx="28" fill="#fdfaf5" fill-opacity="0.85"/>
+                <rect x="281" y="281" width="115" height="115" rx="28" fill="#fdfaf5"/>
+            </svg>`;
+            document.getElementById('apple-icon').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js')
+                        .catch(err => console.warn('Service Worker registration skipped:', err));
+                });
+            }
+        })();
+
+        // Handle PWA Install Prompt Event
+        let deferredPrompt;
+        const installBtn = document.getElementById('install-btn');
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.classList.remove('hidden');
+            installBtn.classList.add('flex');
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.classList.add('hidden');
+                }
+                deferredPrompt = null;
+            } else {
+                openSettingsModal();
+            }
+        });
+
+        /**
+         * Application State & Storage Management
+         */
+        const STORAGE_KEY = 'launchpad_bookmarks_v1';
+        const THEME_KEY = 'launchpad_theme_v2';
+
+        const THEMES = [
+            { id: 'sepia', name: 'Warm Sepia', desc: 'Classic parchment', bg: '#f5efe6', accent: '#9a5b25', isDark: false },
+            { id: 'espresso', name: 'Dark Espresso', desc: 'Roasted coffee', bg: '#1c1612', accent: '#c87d3b', isDark: true },
+            { id: 'sage', name: 'Botanical Sage', desc: 'Calm olive paper', bg: '#eef2ec', accent: '#3f6e4c', isDark: false },
+            { id: 'daylight', name: 'Crisp Daylight', desc: 'Clean bright', bg: '#f8fafc', accent: '#4f46e5', isDark: false },
+            { id: 'midnight', name: 'Midnight Slate', desc: 'Deep twilight', bg: '#020617', accent: '#6366f1', isDark: true }
+        ];
+
+        const DEFAULT_BOOKMARKS = [
+            { id: '1', name: 'Gmail', url: 'https://mail.google.com', category: 'Work', color: '#c2410c', pinned: true },
+            { id: '2', name: 'Calendar', url: 'https://calendar.google.com', category: 'Work', color: '#b45309', pinned: true },
+            { id: '3', name: 'Google Drive', url: 'https://drive.google.com', category: 'Productivity', color: '#4d7c0f', pinned: true },
+            { id: '4', name: 'GitHub', url: 'https://github.com', category: 'AI & Dev', color: '#44403c', pinned: true },
+            { id: '5', name: 'ChatGPT', url: 'https://chatgpt.com', category: 'AI & Dev', color: '#0f766e', pinned: true },
+            { id: '6', name: 'Gemini', url: 'https://gemini.google.com', category: 'AI & Dev', color: '#9a5b25', pinned: true },
+            { id: '7', name: 'Notion', url: 'https://www.notion.so', category: 'Productivity', color: '#57534e', pinned: false },
+            { id: '8', name: 'YouTube', url: 'https://www.youtube.com', category: 'Media', color: '#b91c1c', pinned: false },
+            { id: '9', name: 'Figma', url: 'https://www.figma.com', category: 'Productivity', color: '#9333ea', pinned: false },
+            { id: '10', name: 'LinkedIn', url: 'https://www.linkedin.com', category: 'Social', color: '#1d4ed8', pinned: false },
+            { id: '11', name: 'X / Twitter', url: 'https://x.com', category: 'Social', color: '#292524', pinned: false },
+            { id: '12', name: 'Spotify', url: 'https://open.spotify.com', category: 'Media', color: '#15803d', pinned: false }
+        ];
+
+        let bookmarks = [];
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let isEditMode = false;
+        let currentTheme = 'sepia';
+
+        function loadBookmarks() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    bookmarks = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_BOOKMARKS];
+                } else {
+                    bookmarks = [...DEFAULT_BOOKMARKS];
+                    saveBookmarks();
+                }
+            } catch (err) {
+                console.error('Failed to parse bookmarks:', err);
+                bookmarks = [...DEFAULT_BOOKMARKS];
+            }
+        }
+
+        function saveBookmarks() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(bookmarks));
+            } catch (err) {
+                showToast('Error saving to local storage');
+            }
+        }
+
+        function normalizeUrl(url) {
+            let clean = url.trim();
+            if (!/^https?:\/\//i.test(clean)) {
+                clean = 'https://' + clean;
+            }
+            return clean;
+        }
+
+        function getDomain(url) {
+            try {
+                return new URL(url).hostname;
+            } catch {
+                return '';
+            }
+        }
+
+        function getFaviconUrl(url) {
+            const domain = getDomain(url);
+            return domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : '';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-tabs');
+            const categories = ['All', ...new Set(bookmarks.map(b => b.category).filter(Boolean))];
+            
+            if (!categories.includes(activeCategory)) {
+                activeCategory = 'All';
+            }
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                const activeClasses = isActive 
+                    ? 'theme-accent-bg text-white shadow-sm ring-1 ring-white/15' 
+                    : 'theme-pill border';
+                
+                return `
+                    <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" 
+                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 ${activeClasses}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function createTileHTML(item, index = 0) {
+            const favicon = getFaviconUrl(item.url);
+            const initial = item.name.charAt(0).toUpperCase();
+            const domain = getDomain(item.url).replace(/^www\./, '');
+            const editRing = isEditMode 
+                ? 'ring-2 ring-amber-600/80 animate-pulse' 
+                : 'hover:-translate-y-1.5 hover:shadow-lg';
+
+            return `
+                <div onclick="handleTileClick('${item.id}')" 
+                     role="button" tabindex="0"
+                     style="animation-delay: ${Math.min(index * 25, 300)}ms;"
+                     class="tile-animate opacity-0 group relative flex flex-col items-center p-4 sm:p-4.5 rounded-3xl theme-card backdrop-blur-xl border shadow-sm transition-all duration-300 cursor-pointer select-none ${editRing}">
+                    
+                    <div class="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/50 dark:via-white/15 to-transparent pointer-events-none"></div>
+
+                    ${isEditMode ? `
+                        <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-lg">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </span>
+                    ` : ''}
+
+                    ${!isEditMode ? `
+                        <button onclick="event.stopPropagation(); togglePin('${item.id}')" title="${item.pinned ? 'Unpin' : 'Pin to Quick Access'}"
+                            class="opacity-0 group-hover:opacity-100 focus:opacity-100 absolute top-2.5 right-2.5 p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-all"
+                            style="color: ${item.pinned ? 'var(--accent-from)' : 'var(--text-muted)'};">
+                            <svg class="w-3.5 h-3.5 ${item.pinned ? 'fill-current' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                            </svg>
+                        </button>
+                    ` : ''}
+
+                    <div class="relative mb-3">
+                        <div class="absolute inset-0 rounded-2xl blur-md opacity-20 group-hover:opacity-40 transition-opacity duration-300"
+                             style="background-color: ${item.color};"></div>
+                        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-sm overflow-hidden transition-transform duration-300 group-hover:scale-105"
+                             style="background: linear-gradient(135deg, ${item.color}22, ${item.color}0d); border: 1px solid ${item.color}35;">
+                            <img src="${favicon}" alt="${item.name}" 
+                                 class="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-lg drop-shadow-sm"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span style="display:none; background: linear-gradient(135deg, ${item.color}, ${item.color}dd);" 
+                                  class="w-full h-full items-center justify-center text-white font-bold text-lg">
+                                ${initial}
+                            </span>
+                        </div>
+                    </div>
+
+                    <span class="text-xs sm:text-sm font-semibold text-center transition-colors line-clamp-1 w-full" style="color: var(--text-primary);">
+                        ${item.name}
+                    </span>
+
+                    <span class="text-[10px] font-medium line-clamp-1 mt-0.5 w-full text-center" style="color: var(--text-muted);">
+                        ${domain}
+                    </span>
+                </div>
+            `;
+        }
+
+        function renderGrid() {
+            const pinnedSection = document.getElementById('pinned-section');
+            const pinnedGrid = document.getElementById('pinned-grid');
+            const mainGrid = document.getElementById('bookmarks-grid');
+            const emptyState = document.getElementById('empty-state');
+            const itemCount = document.getElementById('item-count');
+            const gridHeading = document.getElementById('grid-heading');
+
+            const query = searchQuery.toLowerCase().trim();
+            const filtered = bookmarks.filter(item => {
+                const matchesSearch = !query || 
+                    item.name.toLowerCase().includes(query) || 
+                    item.url.toLowerCase().includes(query) ||
+                    (item.category && item.category.toLowerCase().includes(query));
+                const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            const pinnedItems = bookmarks.filter(b => b.pinned);
+            if (activeCategory === 'All' && !query && pinnedItems.length > 0) {
+                pinnedSection.classList.remove('hidden');
+                pinnedGrid.innerHTML = pinnedItems.map((item, idx) => createTileHTML(item, idx)).join('');
+            } else {
+                pinnedSection.classList.add('hidden');
+            }
+
+            gridHeading.textContent = query 
+                ? `Search Results for "${searchQuery}"` 
+                : (activeCategory === 'All' ? 'All Applications & Bookmarks' : `${activeCategory} Apps`);
+            itemCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}`;
+
+            if (filtered.length === 0) {
+                mainGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+                mainGrid.innerHTML = filtered.map((item, idx) => createTileHTML(item, idx)).join('');
+            }
+        }
+
+        function refreshUI() {
+            renderCategories();
+            renderGrid();
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            refreshUI();
+        }
+
+        function handleTileClick(id) {
+            const item = bookmarks.find(b => b.id === id);
+            if (!item) return;
+
+            if (isEditMode) {
+                openBookmarkModal(item);
+            } else {
+                window.open(item.url, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function togglePin(id) {
+            const item = bookmarks.find(b => b.id === id);
+            if (!item) return;
+            item.pinned = !item.pinned;
+            saveBookmarks();
+            refreshUI();
+            showToast(item.pinned ? `Pinned ${item.name}` : `Unpinned ${item.name}`);
+        }
+
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderGrid();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderGrid();
+            searchInput.focus();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                e.preventDefault();
+                searchInput.focus();
+            } else if (e.key === 'Escape') {
+                closeBookmarkModal();
+                closeSettingsModal();
+                closeThemeDropdown();
+            }
+        });
+
+        const editModeBtn = document.getElementById('edit-mode-btn');
+        const editBanner = document.getElementById('edit-banner');
+        const doneEditBtn = document.getElementById('done-edit-btn');
+
+        function setEditMode(state) {
+            isEditMode = state;
+            editBanner.classList.toggle('hidden', !isEditMode);
+            editModeBtn.classList.toggle('text-amber-500', isEditMode);
+            editModeBtn.classList.toggle('bg-amber-500/10', isEditMode);
+            renderGrid();
+        }
+
+        editModeBtn.addEventListener('click', () => setEditMode(!isEditMode));
+        doneEditBtn.addEventListener('click', () => setEditMode(false));
+
+        const bookmarkModal = document.getElementById('bookmark-modal');
+        const bookmarkForm = document.getElementById('bookmark-form');
+        const deleteBtn = document.getElementById('delete-bookmark-btn');
+
+        function openBookmarkModal(item = null) {
+            document.getElementById('modal-title').textContent = item ? 'Edit App' : 'Add New App';
+            document.getElementById('bookmark-id').value = item ? item.id : '';
+            document.getElementById('bookmark-url').value = item ? item.url : '';
+            document.getElementById('bookmark-name').value = item ? item.name : '';
+            document.getElementById('bookmark-category').value = item ? (item.category || '') : (activeCategory !== 'All' ? activeCategory : 'Productivity');
+            document.getElementById('bookmark-color').value = item ? item.color : '#9a5b25';
+            document.getElementById('bookmark-pinned').checked = item ? item.pinned : false;
+
+            if (item) {
+                deleteBtn.classList.remove('hidden');
+                deleteBtn.onclick = () => deleteBookmark(item.id);
+            } else {
+                deleteBtn.classList.add('hidden');
+            }
+
+            bookmarkModal.classList.remove('hidden');
+            bookmarkModal.classList.add('flex');
+            document.getElementById('bookmark-url').focus();
+        }
+
+        function closeBookmarkModal() {
+            bookmarkModal.classList.add('hidden');
+            bookmarkModal.classList.remove('flex');
+        }
+
+        document.getElementById('add-bookmark-btn').addEventListener('click', () => openBookmarkModal());
+
+        document.getElementById('bookmark-url').addEventListener('blur', (e) => {
+            const nameInput = document.getElementById('bookmark-name');
+            if (!nameInput.value.trim() && e.target.value.trim()) {
+                const domain = getDomain(normalizeUrl(e.target.value)).replace(/^www\./, '');
+                if (domain) {
+                    const base = domain.split('.')[0];
+                    nameInput.value = base.charAt(0).toUpperCase() + base.slice(1);
+                }
+            }
+        });
+
+        bookmarkForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('bookmark-id').value;
+            const url = normalizeUrl(document.getElementById('bookmark-url').value);
+            const name = document.getElementById('bookmark-name').value.trim();
+            const category = document.getElementById('bookmark-category').value.trim() || 'General';
+            const color = document.getElementById('bookmark-color').value;
+            const pinned = document.getElementById('bookmark-pinned').checked;
+
+            if (id) {
+                const index = bookmarks.findIndex(b => b.id === id);
+                if (index !== -1) {
+                    bookmarks[index] = { id, url, name, category, color, pinned };
+                    showToast(`Updated ${name}`);
+                }
+            } else {
+                bookmarks.push({
+                    id: Date.now().toString(),
+                    url,
+                    name,
+                    category,
+                    color,
+                    pinned
+                });
+                showToast(`Added ${name} to LaunchPad`);
+            }
+
+            saveBookmarks();
+            refreshUI();
+            closeBookmarkModal();
+        });
+
+        function deleteBookmark(id) {
+            const target = bookmarks.find(b => b.id === id);
+            bookmarks = bookmarks.filter(b => b.id !== id);
+            saveBookmarks();
+            refreshUI();
+            closeBookmarkModal();
+            if (target) showToast(`Removed ${target.name}`);
+        }
+
+        const settingsModal = document.getElementById('settings-modal');
+        document.getElementById('settings-btn').addEventListener('click', openSettingsModal);
+
+        function openSettingsModal() {
+            settingsModal.classList.remove('hidden');
+            settingsModal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            settingsModal.classList.add('hidden');
+            settingsModal.classList.remove('flex');
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(bookmarks, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `launchpad-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup exported');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        bookmarks = imported;
+                        saveBookmarks();
+                        refreshUI();
+                        closeSettingsModal();
+                        showToast(`Imported ${imported.length} apps successfully`);
+                    } else {
+                        showToast('Invalid backup file format');
+                    }
+                } catch {
+                    showToast('Could not parse JSON file');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function resetToDefaults() {
+            bookmarks = [...DEFAULT_BOOKMARKS];
+            saveBookmarks();
+            refreshUI();
+            closeSettingsModal();
+            showToast('Restored starter apps');
+        }
+
+        const themeMenuBtn = document.getElementById('theme-menu-btn');
+        const themeDropdown = document.getElementById('theme-dropdown');
+        const themePickerWrapper = document.getElementById('theme-picker-wrapper');
+
+        function applyTheme(themeId, notify = false) {
+            const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
+            currentTheme = theme.id;
+            document.documentElement.setAttribute('data-theme', theme.id);
+            document.documentElement.classList.toggle('dark', theme.isDark);
+            document.getElementById('meta-theme-color').setAttribute('content', theme.bg);
+            document.getElementById('current-theme-label').textContent = theme.name.split(' ')[1] || theme.name;
+            localStorage.setItem(THEME_KEY, theme.id);
+            renderThemeSelectors();
+            if (notify) showToast(`Theme: ${theme.name}`);
+        }
+
+        function renderThemeSelectors() {
+            const dropdownList = document.getElementById('theme-options-list');
+            const settingsGrid = document.getElementById('settings-theme-grid');
+
+            dropdownList.innerHTML = THEMES.map(t => {
+                const active = t.id === currentTheme;
+                return `
+                    <button onclick="applyTheme('${t.id}', true); closeThemeDropdown();" 
+                        class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs font-medium transition-colors ${active ? 'theme-accent-soft font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-4 h-4 rounded-full border border-black/15 shadow-inner flex items-center justify-center" style="background-color: ${t.bg};">
+                                <span class="w-2 h-2 rounded-full" style="background-color: ${t.accent};"></span>
+                            </span>
+                            <span>${t.name}</span>
+                        </div>
+                        ${active ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            settingsGrid.innerHTML = THEMES.map(t => {
+                const active = t.id === currentTheme;
+                return `
+                    <button onclick="applyTheme('${t.id}', true)" 
+                        class="flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition-all ${active ? 'ring-2 ring-offset-1 ring-amber-600/60 theme-accent-soft' : 'theme-pill'}">
+                        <span class="w-7 h-7 rounded-xl shrink-0 border border-black/15 shadow-sm flex items-center justify-center" style="background-color: ${t.bg};">
+                            <span class="w-3 h-3 rounded-full" style="background-color: ${t.accent};"></span>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold truncate">${t.name}</p>
+                            <p class="text-[10px] opacity-75 truncate">${t.desc}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function closeThemeDropdown() {
+            themeDropdown.classList.add('hidden');
+        }
+
+        themeMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            themeDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!themePickerWrapper.contains(e.target)) {
+                closeThemeDropdown();
+            }
+        });
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'sepia';
+            applyTheme(savedTheme, false);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const options = { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('clock-widget').textContent = now.toLocaleDateString(undefined, options);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadBookmarks();
+            refreshUI();
+            updateClock();
+            setInterval(updateClock, 30000);
+        });
+    </script>
+</body>
+</html>
