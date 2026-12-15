@@ -387,16 +387,19 @@
 
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-secondary);">Category</label>
-                        <input type="text" id="bookmark-category" list="category-suggestions" placeholder="Work, Social, Tools..." 
-                            class="w-full px-3.5 py-2.5 theme-input border rounded-xl text-sm outline-none">
-                        <datalist id="category-suggestions">
-                            <option value="Work">
-                            <option value="Productivity">
-                            <option value="AI & Dev">
-                            <option value="Finance">
-                            <option value="Media">
-                            <option value="Social">
-                        </datalist>
+                        <div class="relative" id="category-picker-wrapper">
+                            <input type="text" id="bookmark-category" autocomplete="off" placeholder="Select or type category..." 
+                                class="w-full pl-3.5 pr-9 py-2.5 theme-input border rounded-xl text-sm outline-none">
+                            <button type="button" id="category-dropdown-toggle" aria-label="Show categories"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center opacity-70 hover:opacity-100" style="color: var(--text-secondary);">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="category-options-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-44 overflow-y-auto rounded-xl theme-modal border shadow-xl p-1.5 z-50">
+                                <!-- Category choices injected dynamically -->
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -413,6 +416,33 @@
                         <label class="flex items-center gap-2.5 cursor-pointer select-none">
                             <input type="checkbox" id="bookmark-pinned" class="w-4 h-4 rounded accent-amber-700">
                             <span class="text-sm font-medium">Pin to Quick Access</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Custom Logo / Icon Override -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Custom Icon / Logo (Optional)</label>
+                        <button type="button" id="clear-icon-btn" onclick="clearCustomIcon()" class="hidden text-[11px] font-semibold hover:underline" style="color: var(--accent-text);">
+                            Use Auto Favicon
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <!-- Live Preview Box -->
+                        <div id="custom-icon-preview" class="w-10 h-10 rounded-xl theme-input border flex items-center justify-center shrink-0 overflow-hidden text-lg font-bold">
+                            <span class="text-xs opacity-50">Auto</span>
+                        </div>
+                        <!-- URL or Emoji Input -->
+                        <input type="text" id="bookmark-icon" placeholder="Image URL, data URI, or emoji (e.g. 🚀)" 
+                            class="flex-1 min-w-0 px-3.5 py-2.5 theme-input border rounded-xl text-sm outline-none">
+                        <!-- Upload Image File Button -->
+                        <label title="Upload Logo Image" class="px-3 py-2.5 rounded-xl border theme-pill text-xs font-semibold cursor-pointer shrink-0 flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Upload</span>
+                            <input type="file" id="bookmark-icon-file" accept="image/*" class="hidden" onchange="handleIconFileUpload(event)">
                         </label>
                     </div>
                 </div>
@@ -624,6 +654,12 @@
             return domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : '';
         }
 
+        function isImageSource(val) {
+            if (!val) return false;
+            const trimmed = val.trim();
+            return /^(https?:\/\/|data:image\/|\.\/|\/)/i.test(trimmed);
+        }
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = message;
@@ -660,7 +696,10 @@
         }
 
         function createTileHTML(item, index = 0) {
-            const favicon = getFaviconUrl(item.url);
+            const customIcon = (item.icon || '').trim();
+            const hasCustomImage = isImageSource(customIcon);
+            const hasCustomSymbol = customIcon && !hasCustomImage;
+            const iconSrc = hasCustomImage ? customIcon : getFaviconUrl(item.url);
             const initial = item.name.charAt(0).toUpperCase();
             const domain = getDomain(item.url).replace(/^www\./, '');
             const editRing = isEditMode 
@@ -702,13 +741,17 @@
                              style="background-color: ${item.color};"></div>
                         <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-sm overflow-hidden transition-transform duration-300 group-hover:scale-105"
                              style="background: linear-gradient(135deg, ${item.color}22, ${item.color}0d); border: 1px solid ${item.color}35;">
-                            <img src="${favicon}" alt="${item.name}" 
-                                 class="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-lg drop-shadow-sm"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <span style="display:none; background: linear-gradient(135deg, ${item.color}, ${item.color}dd);" 
-                                  class="w-full h-full items-center justify-center text-white font-bold text-lg">
-                                ${initial}
-                            </span>
+                            ${hasCustomSymbol ? `
+                                <span class="text-2xl sm:text-[1.65rem] leading-none select-none">${customIcon}</span>
+                            ` : `
+                                <img src="${iconSrc}" alt="${item.name}" 
+                                     class="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-lg drop-shadow-sm"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <span style="display:none; background: linear-gradient(135deg, ${item.color}, ${item.color}dd);" 
+                                      class="w-full h-full items-center justify-center text-white font-bold text-lg">
+                                    ${initial}
+                                </span>
+                            `}
                         </div>
                     </div>
 
@@ -856,6 +899,122 @@
         const bookmarkModal = document.getElementById('bookmark-modal');
         const bookmarkForm = document.getElementById('bookmark-form');
         const deleteBtn = document.getElementById('delete-bookmark-btn');
+        const iconInput = document.getElementById('bookmark-icon');
+        const iconPreview = document.getElementById('custom-icon-preview');
+        const clearIconBtn = document.getElementById('clear-icon-btn');
+        const categoryInput = document.getElementById('bookmark-category');
+        const categoryDropdown = document.getElementById('category-options-dropdown');
+        const categoryToggleBtn = document.getElementById('category-dropdown-toggle');
+        const categoryPickerWrapper = document.getElementById('category-picker-wrapper');
+
+        function renderCategoryDropdown(filterText = '') {
+            const defaults = ['Work', 'Productivity', 'AI & Dev', 'Finance', 'Media', 'Social'];
+            const existing = bookmarks.map(b => b.category).filter(Boolean);
+            const allCategories = [...new Set([...defaults, ...existing])];
+            const query = filterText.trim().toLowerCase();
+
+            const matches = allCategories.filter(cat => !query || cat.toLowerCase().includes(query));
+            const exactMatch = allCategories.some(cat => cat.toLowerCase() === query);
+
+            let html = matches.map(cat => {
+                const escaped = cat.replace(/'/g, "\\'");
+                const isSelected = categoryInput.value.trim().toLowerCase() === cat.toLowerCase();
+                return `
+                    <button type="button" onclick="selectModalCategory('${escaped}')"
+                        class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors ${isSelected ? 'theme-accent-soft font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/5'}">
+                        <span>${cat}</span>
+                        ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            if (query && !exactMatch) {
+                const rawVal = filterText.trim();
+                const escapedNew = rawVal.replace(/'/g, "\\'");
+                html += `
+                    <button type="button" onclick="selectModalCategory('${escapedNew}')"
+                        class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold theme-accent-soft mt-1">
+                        + Use "${rawVal}"
+                    </button>
+                `;
+            }
+
+            categoryDropdown.innerHTML = html;
+            categoryDropdown.classList.remove('hidden');
+        }
+
+        function selectModalCategory(cat) {
+            categoryInput.value = cat;
+            categoryDropdown.classList.add('hidden');
+        }
+
+        categoryToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (categoryDropdown.classList.contains('hidden')) {
+                renderCategoryDropdown('');
+            } else {
+                categoryDropdown.classList.add('hidden');
+            }
+        });
+
+        categoryInput.addEventListener('focus', () => renderCategoryDropdown(''));
+        categoryInput.addEventListener('input', (e) => renderCategoryDropdown(e.target.value));
+
+        document.addEventListener('click', (e) => {
+            if (categoryPickerWrapper && !categoryPickerWrapper.contains(e.target)) {
+                categoryDropdown.classList.add('hidden');
+            }
+        });
+
+        function updateIconPreview() {
+            const val = iconInput.value.trim();
+            clearIconBtn.classList.toggle('hidden', !val);
+
+            if (!val) {
+                iconPreview.innerHTML = '<span class="text-xs opacity-50">Auto</span>';
+                return;
+            }
+
+            if (isImageSource(val)) {
+                iconPreview.innerHTML = `<img src="${val}" alt="Preview" class="w-7 h-7 object-contain rounded-lg" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] text-rose-500 font-semibold\\'>Invalid</span>'">`;
+            } else {
+                iconPreview.innerHTML = `<span class="text-xl leading-none">${val}</span>`;
+            }
+        }
+
+        function clearCustomIcon() {
+            iconInput.value = '';
+            document.getElementById('bookmark-icon-file').value = '';
+            updateIconPreview();
+        }
+
+        function handleIconFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    // Resize to max 128x128 so localStorage stays lightweight
+                    const maxSize = 128;
+                    const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    iconInput.value = canvas.toDataURL('image/png');
+                    updateIconPreview();
+                    showToast('Logo uploaded');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        iconInput.addEventListener('input', updateIconPreview);
 
         function openBookmarkModal(item = null) {
             document.getElementById('modal-title').textContent = item ? 'Edit App' : 'Add New App';
@@ -863,8 +1022,12 @@
             document.getElementById('bookmark-url').value = item ? item.url : '';
             document.getElementById('bookmark-name').value = item ? item.name : '';
             document.getElementById('bookmark-category').value = item ? (item.category || '') : (activeCategory !== 'All' ? activeCategory : 'Productivity');
+            categoryDropdown.classList.add('hidden');
             document.getElementById('bookmark-color').value = item ? item.color : '#6366f1';
             document.getElementById('bookmark-pinned').checked = item ? item.pinned : false;
+            iconInput.value = item && item.icon ? item.icon : '';
+            document.getElementById('bookmark-icon-file').value = '';
+            updateIconPreview();
 
             if (item) {
                 deleteBtn.classList.remove('hidden');
@@ -905,11 +1068,12 @@
             const category = document.getElementById('bookmark-category').value.trim() || 'General';
             const color = document.getElementById('bookmark-color').value;
             const pinned = document.getElementById('bookmark-pinned').checked;
+            const icon = iconInput.value.trim();
 
             if (id) {
                 const index = bookmarks.findIndex(b => b.id === id);
                 if (index !== -1) {
-                    bookmarks[index] = { id, url, name, category, color, pinned };
+                    bookmarks[index] = { id, url, name, category, color, pinned, icon };
                     showToast(`Updated ${name}`);
                 }
             } else {
@@ -919,7 +1083,8 @@
                     name,
                     category,
                     color,
-                    pinned
+                    pinned,
+                    icon
                 });
                 showToast(`Added ${name} to LaunchPad`);
             }
