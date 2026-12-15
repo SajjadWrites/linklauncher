@@ -9,8 +9,9 @@
     <meta name="apple-mobile-web-app-title" content="LaunchPad">
     <title>LaunchPad — Personal App & Bookmark Hub</title>
     
-    <!-- Static Manifest & Icon for GitHub Pages PWA Hosting -->
+    <!-- Web App Manifest & Icons -->
     <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%239a5b25'/%3E%3Cstop offset='100%25' stop-color='%23c87d3b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='116' y='116' width='115' height='115' rx='28' fill='%23fdfaf5'/%3E%3Crect x='281' y='116' width='115' height='115' rx='28' fill='%23fdfaf5' fill-opacity='0.85'/%3E%3Crect x='116' y='281' width='115' height='115' rx='28' fill='%23fdfaf5' fill-opacity='0.85'/%3E%3Crect x='281' y='281' width='115' height='115' rx='28' fill='%23fdfaf5'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" id="apple-icon">
 
     <!-- Google Fonts: Inter -->
@@ -255,14 +256,6 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- Install PWA Button -->
-                <button id="install-btn" title="Install as Web App" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold theme-accent-soft border hover:opacity-90 transition-all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                    </svg>
-                    <span>Install App</span>
-                </button>
-
                 <!-- Theme Picker Dropdown -->
                 <div class="relative" id="theme-picker-wrapper">
                     <button id="theme-menu-btn" title="Change Theme" class="p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5" style="color: var(--text-secondary);">
@@ -275,7 +268,9 @@
                     <!-- Theme Options Popover -->
                     <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl theme-modal border shadow-2xl p-2 z-50 backdrop-blur-2xl">
                         <div class="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Select Theme</div>
-                        <div id="theme-options-list" class="space-y-1 mt-1"></div>
+                        <div id="theme-options-list" class="space-y-1 mt-1">
+                            <!-- Theme choices rendered dynamically -->
+                        </div>
                     </div>
                 </div>
 
@@ -306,7 +301,9 @@
 
         <!-- Category Filter Pills -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t" style="border-color: var(--border-color);">
-            <div id="category-tabs" class="flex items-center gap-2"></div>
+            <div id="category-tabs" class="flex items-center gap-2">
+                <!-- Populated dynamically via JS -->
+            </div>
         </div>
     </header>
 
@@ -328,7 +325,9 @@
                 </span>
                 <h2 class="text-xs font-bold uppercase tracking-widest" style="color: var(--text-secondary);">Pinned Quick Access</h2>
             </div>
-            <div id="pinned-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-4"></div>
+            <div id="pinned-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-4">
+                <!-- Pinned items injected here -->
+            </div>
         </section>
 
         <!-- Main Categorized / Filtered Grid -->
@@ -338,7 +337,9 @@
                 <span id="item-count" class="text-xs px-2.5 py-0.5 rounded-full theme-pill border font-medium"></span>
             </div>
             
-            <div id="bookmarks-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-4"></div>
+            <div id="bookmarks-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3.5 sm:gap-4">
+                <!-- App tiles injected here -->
+            </div>
 
             <!-- Empty State -->
             <div id="empty-state" class="hidden flex-col items-center justify-center py-16 text-center">
@@ -449,7 +450,9 @@
                 <!-- Theme Selector inside Settings -->
                 <div>
                     <h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-secondary);">Appearance & Color Theme</h4>
-                    <div id="settings-theme-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    <div id="settings-theme-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <!-- Theme cards injected dynamically -->
+                    </div>
                 </div>
 
                 <!-- PWA Installation Instructions -->
@@ -458,10 +461,10 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                         </svg>
-                        How to Install as a Standalone App
+                        How to Install & Pin to Taskbar
                     </h4>
                     <ul class="mt-2 text-xs opacity-90 space-y-1.5 list-disc list-inside">
-                        <li><strong>Desktop (Chrome / Edge):</strong> Click the <em>Install</em> icon in the right side of the address bar or browser menu.</li>
+                        <li><strong>Desktop (Chrome / Edge):</strong> Click the <em>Install</em> icon in the right side of the address bar (or Menu → Cast, save, and share → Install LaunchPad), then right-click the app in your taskbar and select <strong>Pin to taskbar</strong>.</li>
                         <li><strong>iOS (Safari):</strong> Tap the <em>Share</em> button at the bottom and choose <strong>Add to Home Screen</strong>.</li>
                         <li><strong>Android (Chrome):</strong> Tap the three-dot menu and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
                     </ul>
@@ -511,9 +514,9 @@
     <!-- Main Application Script -->
     <script>
         /**
-         * Register Service Worker & Apple Touch Icon for GitHub Pages
+         * PWA Apple Touch Icon & Service Worker Registration
          */
-        (function initPWA() {
+        (function setupPWA() {
             const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                 <defs>
                     <linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -527,6 +530,7 @@
                 <rect x="116" y="281" width="115" height="115" rx="28" fill="#fdfaf5" fill-opacity="0.85"/>
                 <rect x="281" y="281" width="115" height="115" rx="28" fill="#fdfaf5"/>
             </svg>`;
+            
             document.getElementById('apple-icon').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
             if ('serviceWorker' in navigator) {
@@ -536,29 +540,6 @@
                 });
             }
         })();
-
-        // Handle PWA Install Prompt Event
-        let deferredPrompt;
-        const installBtn = document.getElementById('install-btn');
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installBtn.classList.remove('hidden');
-            installBtn.classList.add('flex');
-        });
-
-        installBtn.addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    installBtn.classList.add('hidden');
-                }
-                deferredPrompt = null;
-            } else {
-                openSettingsModal();
-            }
-        });
 
         /**
          * Application State & Storage Management
@@ -619,6 +600,9 @@
             }
         }
 
+        /**
+         * Utility Helpers
+         */
         function normalizeUrl(url) {
             let clean = url.trim();
             if (!/^https?:\/\//i.test(clean)) {
@@ -649,6 +633,9 @@
             }, 2800);
         }
 
+        /**
+         * Rendering Logic
+         */
         function renderCategories() {
             const container = document.getElementById('category-tabs');
             const categories = ['All', ...new Set(bookmarks.map(b => b.category).filter(Boolean))];
@@ -677,17 +664,19 @@
             const initial = item.name.charAt(0).toUpperCase();
             const domain = getDomain(item.url).replace(/^www\./, '');
             const editRing = isEditMode 
-                ? 'ring-2 ring-amber-600/80 animate-pulse' 
+                ? 'ring-2 ring-amber-600/80' 
                 : 'hover:-translate-y-1.5 hover:shadow-lg';
 
             return `
                 <div onclick="handleTileClick('${item.id}')" 
                      role="button" tabindex="0"
                      style="animation-delay: ${Math.min(index * 25, 300)}ms;"
-                     class="tile-animate opacity-0 group relative flex flex-col items-center p-4 sm:p-4.5 rounded-3xl theme-card backdrop-blur-xl border shadow-sm transition-all duration-300 cursor-pointer select-none ${editRing}">
+                     class="${isEditMode ? '' : 'tile-animate opacity-0'} group relative flex flex-col items-center p-4 sm:p-4.5 rounded-3xl theme-card backdrop-blur-xl border shadow-sm transition-all duration-300 cursor-pointer select-none ${editRing}">
                     
+                    <!-- Subtle Top Sheen Highlight -->
                     <div class="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/50 dark:via-white/15 to-transparent pointer-events-none"></div>
 
+                    <!-- Edit Badge Indicator -->
                     ${isEditMode ? `
                         <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-lg">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -696,6 +685,7 @@
                         </span>
                     ` : ''}
 
+                    <!-- Quick Pin Toggle on Hover (Desktop) -->
                     ${!isEditMode ? `
                         <button onclick="event.stopPropagation(); togglePin('${item.id}')" title="${item.pinned ? 'Unpin' : 'Pin to Quick Access'}"
                             class="opacity-0 group-hover:opacity-100 focus:opacity-100 absolute top-2.5 right-2.5 p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-all"
@@ -706,6 +696,7 @@
                         </button>
                     ` : ''}
 
+                    <!-- App Icon Container with Ambient Color Glow -->
                     <div class="relative mb-3">
                         <div class="absolute inset-0 rounded-2xl blur-md opacity-20 group-hover:opacity-40 transition-opacity duration-300"
                              style="background-color: ${item.color};"></div>
@@ -721,10 +712,12 @@
                         </div>
                     </div>
 
+                    <!-- App Title -->
                     <span class="text-xs sm:text-sm font-semibold text-center transition-colors line-clamp-1 w-full" style="color: var(--text-primary);">
                         ${item.name}
                     </span>
 
+                    <!-- Domain Subtitle -->
                     <span class="text-[10px] font-medium line-clamp-1 mt-0.5 w-full text-center" style="color: var(--text-muted);">
                         ${domain}
                     </span>
@@ -740,6 +733,7 @@
             const itemCount = document.getElementById('item-count');
             const gridHeading = document.getElementById('grid-heading');
 
+            // Filter by search query
             const query = searchQuery.toLowerCase().trim();
             const filtered = bookmarks.filter(item => {
                 const matchesSearch = !query || 
@@ -750,6 +744,7 @@
                 return matchesSearch && matchesCategory;
             });
 
+            // Show Pinned section only when viewing "All" without active search
             const pinnedItems = bookmarks.filter(b => b.pinned);
             if (activeCategory === 'All' && !query && pinnedItems.length > 0) {
                 pinnedSection.classList.remove('hidden');
@@ -758,11 +753,13 @@
                 pinnedSection.classList.add('hidden');
             }
 
+            // Update Heading & Counter
             gridHeading.textContent = query 
                 ? `Search Results for "${searchQuery}"` 
                 : (activeCategory === 'All' ? 'All Applications & Bookmarks' : `${activeCategory} Apps`);
             itemCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}`;
 
+            // Render Main Grid or Empty State
             if (filtered.length === 0) {
                 mainGrid.innerHTML = '';
                 emptyState.classList.remove('hidden');
@@ -779,6 +776,9 @@
             renderGrid();
         }
 
+        /**
+         * User Interactions
+         */
         function selectCategory(cat) {
             activeCategory = cat;
             refreshUI();
@@ -804,6 +804,7 @@
             showToast(item.pinned ? `Pinned ${item.name}` : `Unpinned ${item.name}`);
         }
 
+        // Search Input Listeners
         const searchInput = document.getElementById('search-input');
         const clearSearchBtn = document.getElementById('clear-search');
 
@@ -821,6 +822,7 @@
             searchInput.focus();
         });
 
+        // Keyboard Shortcut '/' to focus search, 'Escape' to close modals
         document.addEventListener('keydown', (e) => {
             if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
                 e.preventDefault();
@@ -832,6 +834,7 @@
             }
         });
 
+        // Edit Mode Toggle
         const editModeBtn = document.getElementById('edit-mode-btn');
         const editBanner = document.getElementById('edit-banner');
         const doneEditBtn = document.getElementById('done-edit-btn');
@@ -847,6 +850,9 @@
         editModeBtn.addEventListener('click', () => setEditMode(!isEditMode));
         doneEditBtn.addEventListener('click', () => setEditMode(false));
 
+        /**
+         * Modal Controls (Add/Edit Bookmark)
+         */
         const bookmarkModal = document.getElementById('bookmark-modal');
         const bookmarkForm = document.getElementById('bookmark-form');
         const deleteBtn = document.getElementById('delete-bookmark-btn');
@@ -857,7 +863,7 @@
             document.getElementById('bookmark-url').value = item ? item.url : '';
             document.getElementById('bookmark-name').value = item ? item.name : '';
             document.getElementById('bookmark-category').value = item ? (item.category || '') : (activeCategory !== 'All' ? activeCategory : 'Productivity');
-            document.getElementById('bookmark-color').value = item ? item.color : '#9a5b25';
+            document.getElementById('bookmark-color').value = item ? item.color : '#6366f1';
             document.getElementById('bookmark-pinned').checked = item ? item.pinned : false;
 
             if (item) {
@@ -879,6 +885,7 @@
 
         document.getElementById('add-bookmark-btn').addEventListener('click', () => openBookmarkModal());
 
+        // Auto-fill App Name from URL if empty
         document.getElementById('bookmark-url').addEventListener('blur', (e) => {
             const nameInput = document.getElementById('bookmark-name');
             if (!nameInput.value.trim() && e.target.value.trim()) {
@@ -931,6 +938,9 @@
             if (target) showToast(`Removed ${target.name}`);
         }
 
+        /**
+         * Settings, Backup & Theme Logic
+         */
         const settingsModal = document.getElementById('settings-modal');
         document.getElementById('settings-btn').addEventListener('click', openSettingsModal);
 
@@ -989,6 +999,7 @@
             showToast('Restored starter apps');
         }
 
+        // Multi-Theme Management
         const themeMenuBtn = document.getElementById('theme-menu-btn');
         const themeDropdown = document.getElementById('theme-dropdown');
         const themePickerWrapper = document.getElementById('theme-picker-wrapper');
@@ -1062,12 +1073,14 @@
             applyTheme(savedTheme, false);
         }
 
+        // Live Clock Widget
         function updateClock() {
             const now = new Date();
             const options = { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
             document.getElementById('clock-widget').textContent = now.toLocaleDateString(undefined, options);
         }
 
+        // Initialize App
         window.addEventListener('DOMContentLoaded', () => {
             initTheme();
             loadBookmarks();
